@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProPix - إنستغرام المحترفين</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* إضافة التنسيقات الخاصة بالخلفيات الفخمة للموقع */
+        body { background-color: #030712; color: #f9fafb; font-family: system-ui, sans-serif; }
+        .logo-text { background: linear-gradient(to right, #c084fc, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .vip-badge { color: #a855f7; background-color: rgba(168, 85, 247, 0.1); }
+        .invitation-card { background: linear-gradient(to bottom right, rgba(88, 28, 135, 0.4), rgba(131, 24, 67, 0.4)); border: 1px solid rgba(168, 85, 247, 0.3); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wider logo-text">ProPix</h1>
+            <div class="flex items-center gap-6 text-xl">
+                <i class="fas fa-home cursor-pointer text-purple-400"></i>
+                <i class="fas fa-plus-square cursor-pointer hover:text-purple-400 transition"></i>
+                <i class="fas fa-compass cursor-pointer hover:text-purple-400 transition"></i>
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" class="w-8 h-8 rounded-full border border-purple-500 object-cover cursor-pointer" alt="حسابي">
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto py-8 px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="md:col-span-2 space-y-8">
+            <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden shadow-xl">
+                <div class="p-4 flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150" class="w-10 h-10 rounded-full object-cover border border-gray-700">
+                        <div>
+                            <h3 class="font-semibold text-sm">أحمد الموصلي</h3>
+                            <p class="text-xs text-gray-400">القاهرة، مصر</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-gray-800 text-purple-300 px-2 py-1 rounded-full"><i class="fas fa-camera mr-1"></i> Sony A7R V | 85mm</span>
+                </div>
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" class="w-full h-[450px] object-cover" alt="منشور">
+                <div class="p-4 space-y-2">
+                    <div class="flex justify-between items-center text-xl">
+                        <div class="flex gap-4">
+                            <i id="heartBtn" class="far fa-heart cursor-pointer hover:text-red-500 transition"></i>
+                            <i class="far fa-comment cursor-pointer hover:text-purple-400 transition"></i>
+                            <i class="far fa-paper-plane cursor-pointer hover:text-purple-400 transition"></i>
+                        </div>
+                        <i class="far fa-bookmark cursor-pointer hover:text-yellow-500 transition"></i>
+                    </div>
+                    <p id="likesCount" class="text-sm font-semibold">٢٤٣ إعجاب</p>
+                    <p class="text-sm text-gray-300"><span class="font-bold text-white ml-2">أحمد الموصلي</span>سحر الطبيعة وقت الغروب.. رأيكم في الإضاءة؟ 🌅</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hidden md:block space-y-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" class="w-12 h-12 rounded-full object-cover border-2 border-purple-500">
+                    <div>
+                        <h4 class="font-bold text-sm">سارة_جرافيك</h4>
+                        <p class="text-xs text-gray-400">مصممة ومصورة رقمية</p>
+                    </div>
+                </div>
+                <span class="text-xs font-bold vip-badge px-2 py-1 rounded">حساب VIP</span>
+            </div>
+
+            <div class="invitation-card rounded-xl p-4 space-y-2">
+                <h5 class="font-bold text-sm text-purple-300"><i class="fas fa-ticket-alt ml-1"></i> نظام الدعوات المغلق</h5>
+                <p class="text-xs text-gray-300">متبقي لديك دعوتان فقط لإرسالها لمصورين محترفين للانضمام للمنصة.</p>
+                <button id="inviteBtn" class="w-full py-1.5 bg-purple-600 hover:bg-purple-700 text-xs font-bold rounded-lg transition mt-2">نسخ رابط الدعوة</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const heartBtn = document.getElementById("heartBtn");
+            const likesCount = document.getElementById("likesCount");
+            let count = 243;
+            let liked = false;
+
+            heartBtn.addEventListener("click", () => {
+                liked = !liked;
+                if(liked) {
+                    heartBtn.className = "fas fa-heart cursor-pointer text-red-500 transition";
+                    count++;
+                } else {
+                    heartBtn.className = "far fa-heart cursor-pointer hover:text-red-500 transition";
+                    count--;
+                }
+                likesCount.textContent = `${count} إعجاب`;
+            });
+
+            const inviteBtn = document.getElementById("inviteBtn");
+            inviteBtn.addEventListener("click", () => {
+                navigator.clipboard.writeText("https://propix.com/invite/user-sara-992").then(() => {
+                    const oldText = inviteBtn.textContent;
+                    inviteBtn.textContent = "✓ تم النسخ بنجاح!";
+                    inviteBtn.style.backgroundColor = "#10b981";
+                    setTimeout(() => {
+                        inviteBtn.textContent = oldText;
+                        inviteBtn.style.backgroundColor = "#9333ea";
+                    }, 2000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
